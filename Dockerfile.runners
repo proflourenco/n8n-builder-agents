@@ -1,0 +1,23 @@
+FROM n8nio/runners:2.4.1
+
+USER root
+
+# --------------------------------------------
+# Optional: Install additional JavaScript modules
+# --------------------------------------------
+# RUN cd /opt/runners/task-runner-javascript && \
+#     pnpm uuid
+
+# --------------------------------------------
+# Optional: Install additional Python modules
+# --------------------------------------------
+# RUN cd /opt/runners/task-runner-python && \
+#     uv pip install numpy pandas yt-dlp
+
+# --------------------------------------------
+# Copy custom task runner configuration
+# --------------------------------------------
+COPY n8n-task-runners.json /etc/n8n-task-runners.json
+
+# Switch back to the default runner user for security
+USER runner
